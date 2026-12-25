@@ -9,6 +9,11 @@ data class AiModule(
 object ModuleRepository {
     val modules = listOf(
         AiModule(
+            name = "AI23N_Build_HTML_Exec",
+            description = "Zero-trust native script execution and HTML build pack with independent execution engine",
+            status = "actif_zero_trust"
+        ),
+        AiModule(
             name = "IA_CLI_rList",
             description = "Interface terminal IA intelligente avec commandes OCR intégrées",
             status = "stable"

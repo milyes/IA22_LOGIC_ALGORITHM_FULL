@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -31,6 +32,7 @@ import com.example.ia22.viewmodel.UiState
 fun MainScreen(viewModel: AiViewModel) {
     val context = LocalContext.current
     var inputCommand by remember { mutableStateOf("") }
+    var showAi23nDialog by remember { mutableStateOf(false) }
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
@@ -45,13 +47,18 @@ fun MainScreen(viewModel: AiViewModel) {
                             modifier = Modifier.size(28.dp)
                         )
                         Spacer(modifier = Modifier.width(12.dp))
-                        Text("IA22 NetSecurePro", fontWeight = FontWeight.Bold)
+                        Text("IA22 NetSecurePro AI23N", fontWeight = FontWeight.Bold)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = DarkSurface,
                     titleContentColor = TextLight
-                )
+                ),
+                actions = {
+                    IconButton(onClick = { showAi23nDialog = true }, modifier = Modifier.testTag("ai23n_exec_button")) {
+                        Icon(Icons.Default.Settings, contentDescription = "AI23N Exec PKG", tint = AccentGreen)
+                    }
+                }
             )
         },
         containerColor = DarkBackground
@@ -75,12 +82,12 @@ fun MainScreen(viewModel: AiViewModel) {
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = "IA22 – LOGIC & ALGORITHM INTELLIGENT",
+                            text = "AI23N – BUILD HTML EXEC & ZÉRO TRUST",
                             style = MaterialTheme.typography.titleLarge,
                             color = PrimaryCyber
                         )
                         Text(
-                            text = "Écosystème officiel de la plateforme NetSecurePro IA",
+                            text = "Écosystème officiel NetSecurePro IA & Script Complet Indépendant",
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextLight
                         )
@@ -137,7 +144,7 @@ fun MainScreen(viewModel: AiViewModel) {
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Console de logique IA",
+                                text = "Console de logique AI23N & Build HTML",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = TextLight,
                                 fontWeight = FontWeight.Bold
@@ -147,7 +154,7 @@ fun MainScreen(viewModel: AiViewModel) {
                         OutlinedTextField(
                             value = inputCommand,
                             onValueChange = { inputCommand = it },
-                            placeholder = { Text("Tape ta commande IA ici...", color = TextMuted) },
+                            placeholder = { Text("Tape ta commande AI23N / script HTML ici...", color = TextMuted) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("input_ia_field"),
@@ -161,16 +168,31 @@ fun MainScreen(viewModel: AiViewModel) {
                             minLines = 2
                         )
 
-                        Button(
-                            onClick = { viewModel.runIA(inputCommand) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
-                                .testTag("run_ia_button"),
-                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyber),
-                            shape = RoundedCornerShape(8.dp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("Lancer IA", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Button(
+                                onClick = { viewModel.runIA(inputCommand) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("run_ia_button"),
+                                colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyber),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                Text("Lancer AI23N", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            }
+                            OutlinedButton(
+                                onClick = { viewModel.runIA("BUILD_HTML_EXEC: " + (inputCommand.ifBlank { "default_payload" })) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("build_html_button"),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                Text("Build HTML Exec", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = AccentGreen)
+                            }
                         }
 
                         // Result Box
@@ -190,7 +212,7 @@ fun MainScreen(viewModel: AiViewModel) {
                                             strokeWidth = 2.dp
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
-                                        Text("🧠 Réponse IA en cours...", color = TextLight)
+                                        Text("🧠 AI23N Exécution Zéro Trust en cours...", color = TextLight)
                                     }
                                 }
                             }
@@ -234,7 +256,7 @@ fun MainScreen(viewModel: AiViewModel) {
             // Modules IA intégrés Header
             item {
                 Text(
-                    text = "Modules IA intégrés",
+                    text = "Modules AI23N & NetSecurePro IA intégrés",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextLight,
                     fontWeight = FontWeight.Bold
@@ -246,6 +268,25 @@ fun MainScreen(viewModel: AiViewModel) {
                 ModuleCard(module = module)
             }
         }
+    }
+
+    if (showAi23nDialog) {
+        AlertDialog(
+            onDismissRequest = { showAi23nDialog = false },
+            containerColor = DarkSurface,
+            title = { Text("AI23N ExecPKG & JSON Prompt", color = PrimaryCyber) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("JSON Prompt Config & Zero-Trust Native Script Execution:", color = TextLight, fontWeight = FontWeight.Bold)
+                    Text("{\n  \"engine\": \"AI23N\",\n  \"mode\": \"zero_trust_native\",\n  \"build\": \"HTML_EXEC\",\n  \"author\": \"Zoubirou Mohammed Ilyes\",\n  \"orcid\": \"0009-0007-7571-3178\"\n}", color = AccentGreen, fontSize = 13.sp)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showAi23nDialog = false }) {
+                    Text("Fermer", color = PrimaryCyber)
+                }
+            }
+        )
     }
 }
 
