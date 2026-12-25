@@ -1,0 +1,6 @@
+{
+  "name": "IA22 Logic Algorithm",
+  "description": "NetSecurePro IA ecosystem and intelligent logic algorithm console by Zoubirou Mohammed Ilyes",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
