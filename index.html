@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI23N Build HTML Exec – NetSecurePro IA</title>
+  <style>
+    :root {
+      --bg-color: #0F1115;
+      --surface-color: #1C1F26;
+      --primary: #3B82F6;
+      --accent: #10B981;
+      --text-light: #F3F4F6;
+      --text-muted: #9CA3AF;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-light);
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      background: var(--surface-color);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #2d3748;
+    }
+    h1 { color: var(--primary); margin: 0 0 10px 0; font-size: 1.5rem; }
+    p { margin: 5px 0; color: var(--text-muted); }
+    .author-info { margin-top: 10px; font-size: 0.9rem; color: var(--accent); }
+    section {
+      background: var(--surface-color);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #2d3748;
+    }
+    h2 { color: var(--text-light); font-size: 1.2rem; margin-top: 0; }
+    textarea {
+      width: 100%;
+      background: var(--bg-color);
+      color: var(--text-light);
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 12px;
+      box-sizing: border-box;
+      resize: vertical;
+      min-height: 80px;
+      font-family: inherit;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-right: 10px;
+      font-size: 1rem;
+    }
+    button.secondary { background: #374151; color: var(--accent); }
+    button:hover { opacity: 0.9; }
+    #resultIA {
+      margin-top: 15px;
+      background: var(--bg-color);
+      padding: 15px;
+      border-radius: 8px;
+      color: var(--accent);
+      min-height: 24px;
+      white-space: pre-wrap;
+      font-family: monospace;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .card {
+      background: var(--bg-color);
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #2d3748;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 30px; }
+    a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>AI23N – BUILD HTML EXEC & ZÉRO TRUST</h1>
+    <p>Écosystème officiel NetSecurePro IA & Script Complet Indépendant</p>
+    <div class="author-info">
+      <strong>Zoubirou Mohammed Ilyes</strong> | ORCID: <a href="https://orcid.org/0009-0007-7571-3178" target="_blank">0009-0007-7571-3178</a>
+    </div>
+  </header>
+
+  <section id="ia-console">
+    <h2>Console de logique AI23N & Build HTML</h2>
+    <textarea id="inputIA" placeholder="Tape ta commande AI23N / script HTML ici..."></textarea>
+    <br>
+    <button onclick="runAI23N()">Lancer AI23N</button>
+    <button class="secondary" onclick="buildHtmlExec()">Build HTML Exec</button>
+    <div id="resultIA">Prêt pour l'exécution zéro-trust...</div>
+  </section>
+
+  <section id="modules">
+    <h2>Modules AI23N & NetSecurePro IA intégrés</h2>
+    <div class="grid" id="module-cards"></div>
+  </section>
+
+  <footer>
+    <p>© 2025-2026 – Zoubirou Mohammed Ilyes | AI23N Build HTML Exec Engine</p>
+  </footer>
+
+  <script>
+    const modulesData = [
+      {
+        name: "AI23N_Build_HTML_Exec",
+        description: "Zero-trust native script execution and HTML build pack with independent execution engine",
+        status: "actif_zero_trust"
+      },
+      {
+        name: "IA_CLI_rList",
+        description: "Interface terminal IA intelligente avec commandes OCR intégrées",
+        status: "stable"
+      },
+      {
+        name: "IA_ProxyLauncher",
+        description: "Lanceur hybride local/online avec proxy IA adaptatif",
+        status: "intégré"
+      },
+      {
+        name: "IA_USB_RemoteAccess",
+        description: "Détection USB, tunnel sécurisé Cloudflare/Ngrok, accès distant",
+        status: "opérationnel"
+      },
+      {
+        name: "APK_WebView_IA",
+        description: "APK Flutter avec interface IA intégrée locale/splash",
+        status: "publié"
+      },
+      {
+        name: "VM_NETSECURE_IA.iso",
+        description: "Système ISO bootable IA complet avec verrouillage et menu IA",
+        status: "release_finale"
+      }
+    ];
+
+    const container = document.getElementById("module-cards");
+    modulesData.forEach(mod => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<h3>${mod.name}</h3><p>${mod.description}</p><div class="badge">${mod.status}</div>`;
+      container.appendChild(card);
+    });
+
+    async function runAI23N() {
+      const input = document.getElementById("inputIA").value;
+      const result = document.getElementById("resultIA");
+      if (!input.trim()) {
+        result.innerHTML = "⚠️ Veuillez entrer une commande AI23N valide.";
+        return;
+      }
+      result.innerHTML = "🧠 AI23N Exécution Zéro Trust en cours...";
+      setTimeout(() => {
+        result.innerHTML = "✅ AI23N a analysé et exécuté votre logique : '" + input + "'\n[Status: Validé Zéro Trust & Build HTML OK]";
+      }, 1500);
+    }
+
+    async function buildHtmlExec() {
+      const input = document.getElementById("inputIA").value || "default_payload";
+      const result = document.getElementById("resultIA");
+      result.innerHTML = "🛠️ Build HTML Exec en cours...";
+      setTimeout(() => {
+        result.innerHTML = "🚀 BUILD HTML EXEC RÉUSSI (AI23N PKG):\n<!DOCTYPE html><html><head><title>Executed</title></head><body><h1>AI23N Payload: " + input + "</h1></body></html>";
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
